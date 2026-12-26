@@ -507,6 +507,24 @@
     return target;
   }
 
+  /**
+   * 取出 data-markdown 标签里的 Markdown 源。
+   *
+   * 不能直接把 element.innerHTML 交给 Marked：浏览器会把文本里的
+   * ">"、"&"、"<" 等序列化成 &gt;、&amp;、&lt;，导致 Mermaid 的
+   * "A --> B" 变成 "A --&gt; B"，blockquote 等 Markdown 语法也会失效。
+   * 用一个 textarea 先还原 HTML 实体，同时保留内层 HTML 标签。
+   */
+  function readInlineMarkdown(element) {
+    var textarea = element.ownerDocument.createElement("textarea");
+    // 避免正文中字面出现的 </textarea> 提前结束这个临时解析器。
+    textarea.innerHTML = element.innerHTML.replace(
+      /<\/textarea/gi,
+      "&lt;/textarea"
+    );
+    return textarea.value;
+  }
+
   function showLoading(container) {
     container.innerHTML = '<div class="md-viewer-status">正在加载 Markdown…</div>';
   }
@@ -667,8 +685,8 @@
           return;
         }
 
-        // 必须在 showLoading 覆盖内容前把源文本取出来。
-        var markdown = element.innerHTML;
+        // 必须在 showLoading 覆盖内容前把源文本取出来，并还原被 HTML 转义的字符。
+        var markdown = readInlineMarkdown(element);
         var inlineBase = element.getAttribute("data-markdown-base");
         var inlineBaseUrl = inlineBase
           ? new URL(inlineBase, document.baseURI).href

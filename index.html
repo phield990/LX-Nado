@@ -62,11 +62,20 @@
         </p>
         <p>
             <b>
-                作为机构的演变脉络
+                作为机构的演化历程
             </b>
         </p>
-        <p>
-
+        
+ <p data-markdown>```mermaid
+flowchart LR
+A[反余先劲技术研究中心] --> B[驴协技术组]
+B -.->|部分隶属于| C[驴协]
+B --> D[LX-Nado] 
+D -.-|合作| E[SWIT]
+D -.-|合作| C
+A -.->|反对| F[“余国”]
+F -.->|支持| C
+ ```    
         </p>
         <p>
             <b>
@@ -77,7 +86,7 @@
             <input /><input type="button" value="检索" />
         </p>
     </main>
-
+    <script src="static/js/markdown-viewer.js"></script>
     <script src="static/js/main.js"></script>
     <script>
 
