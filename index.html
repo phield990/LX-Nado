@@ -44,6 +44,7 @@
             border: 1px solid black;
             padding-left: 5px;
             padding-right: 5px;
+            text-align: center;
         }
 
         #sites_list {
@@ -61,12 +62,11 @@
 <body>
     <main class="box">
         <h1 style="border-bottom: 1px solid black;">LX-Nado: 索引</h1>
-        <div style="display: none;">
-            <input type="button" value="登入" />
-            <input type="button" value="注册" />
-        </div>
         <p style="color: red;">
-            ※本站施工中，所有功能都无法使用。
+            ※ 本站施工中，功能无法使用是正常的。
+        </p>
+        <p>
+            ※ 我们支持Markdown和Mermaid，如果它们的加载时间较长请耐心等待或者刷新。
         </p>
         <p>
             <b>
@@ -102,19 +102,25 @@ D -.-|合作| C
 A -.->|反对| F["“余国” (2023~2025)"]
 F -.->|支持| C
 ```
-※关于“驴协”“SWIT”“余国”等名词的含义，不妨参见“LX百科事典”。
+※关于“驴协”“SWIT”“余国”等名词的含义，可参见“LX百科事典”。
         </p>
         <p>
             <b>
-                检索部署在LX-Nado上的子站点：
+                检索部署在LX-Nado上的动态子站点：
             </b>
         </p>
         <p>
-            <input placeholder="输入关键字" /><input type="button" value="检索" />
+            <input placeholder="输入关键字" disabled/><input type="button" value="检索" />
         </p>
         <div id="sites_list">
             少女祈祷中...
         </div>
+        <p>
+            动态站点停止服务期间，不妨浏览此前留下的静态存档：
+        </p>
+        <p>
+            (Rolling Wood)
+        </p>
     </main>
     <script src="static/js/markdown-viewer.js"></script>
     <script src="static/js/jquery-4.1.0.min.js"></script>
@@ -124,7 +130,8 @@ F -.->|支持| C
             
             for (let i = 0; i < res.length; i++){
                 md += '**#' + res[i]['id'] + ':** 上次更新于' + res[i]['update_time'] + '\n';
-                md += '| 分组 | 子站点 | 路由 | 是否服务 |  |\n| --- | --- | --- | --- | --- |\n';
+                MarkdownViewer.renderText(md, document.querySelector("#sites_list"));
+                md += '| 分组 | 子站点 | 路由 | 状态 | |\n| --- | --- | --- | --- | --- |\n';
                 let sub_sites = res[i]['sub_sites'];
                 for (const item of sub_sites){
                     try {
@@ -134,13 +141,14 @@ F -.->|支持| C
                             timeout: 2000,
                             xhrFields: { withCredentials: false },
                             success: () => {
-                                md += '| ' + res[i]['id'] + ' | ' + item['name'] + ' | ' + item['route'] + ' | 是 |' ;
+                                md += '| ' + res[i]['id'] + ' | ' + item['name'] + ' | ' + item['route'] + ' | √ |' ;
                             }
                         });
                     } catch {
-                        md += '| ' + res[i]['id'] + ' | ' + item['name'] + ' | ' + item['route'] + ' | 否 |' ;
+                        md += '| ' + res[i]['id'] + ' | ' + item['name'] + ' | ' + item['route'] + ' | × |' ;
                     }
                     md += ' <a target="_blank" href="'+res[i]['public_domain']+item.route+'">访问</a> |\n';
+                    MarkdownViewer.renderText(md, document.querySelector("#sites_list"));
                 }
                 if(i < res.length - 1)md += '\n<br/>\n\n';
                 MarkdownViewer.renderText(md, document.querySelector("#sites_list"));
