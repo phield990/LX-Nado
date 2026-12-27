@@ -446,49 +446,80 @@
     });
   }
 
-  function renderMermaidDiagrams(container) {
+  function prepareMermaidDiagrams(container) {
     var blocks = Array.prototype.slice.call(
       container.querySelectorAll("pre > code.language-mermaid, pre > code.mermaid")
     );
-    if (!blocks.length) {
-      return Promise.resolve();
+    var pending = [];
+
+    blocks.forEach(function (code) {
+      var pre = code.parentNode;
+      if (!pre || pre.nodeName !== "PRE") {
+        return;
+      }
+
+      var placeholder = document.createElement("div");
+      placeholder.className = "mermaid-placeholder";
+      placeholder.setAttribute("role", "status");
+      placeholder.setAttribute("aria-live", "polite");
+      placeholder.textContent = "[Mermaid] 少女祈祷中...";
+
+      pre.parentNode.replaceChild(placeholder, pre);
+      pending.push({
+        placeholder: placeholder,
+        original: pre,
+        source: code.textContent
+      });
+    });
+
+    return pending;
+  }
+
+  async function renderMermaidDiagrams(container, pending) {
+    if (!pending || !pending.length) {
+      return;
     }
 
-    return ensureMermaid()
-      .then(function (mermaid) {
-        var nodes = [];
-        blocks.forEach(function (code) {
-          var pre = code.parentNode;
-          if (!pre || pre.nodeName !== "PRE") {
-            return;
-          }
-
-          var diagram = document.createElement("div");
-          diagram.className = "mermaid";
-          diagram.textContent = code.textContent;
-          pre.parentNode.replaceChild(diagram, pre);
-          nodes.push(diagram);
-        });
-
-        if (!nodes.length) {
-          return;
+    var mermaid;
+    try {
+      mermaid = await ensureMermaid();
+    } catch (error) {
+      console.warn("[MarkdownViewer] Mermaid 组件加载失败：", error);
+      pending.forEach(function (item) {
+        if (item.placeholder.parentNode) {
+          item.placeholder.parentNode.replaceChild(
+            item.original,
+            item.placeholder
+          );
         }
-
-        return mermaid.run({ nodes: nodes }).catch(function (error) {
-          console.warn("[MarkdownViewer] Mermaid 渲染失败：", error);
-          var warning = document.createElement("p");
-          warning.className = "md-viewer-mermaid-warning";
-          warning.textContent = "Mermaid 图表渲染失败，请检查图表语法。";
-          container.appendChild(warning);
-        });
-      })
-      .catch(function (error) {
-        console.warn("[MarkdownViewer] Mermaid 组件加载失败：", error);
-        var warning = document.createElement("p");
-        warning.className = "md-viewer-mermaid-warning";
-        warning.textContent = "Mermaid 组件加载失败，已保留代码块。";
-        container.appendChild(warning);
       });
+      var warning = document.createElement("p");
+      warning.className = "md-viewer-mermaid-warning";
+      warning.textContent = "Mermaid 组件加载失败，已恢复代码块。";
+      container.appendChild(warning);
+      return;
+    }
+
+    var nodes = [];
+    pending.forEach(function (item) {
+      var diagram = document.createElement("div");
+      diagram.className = "mermaid";
+      diagram.textContent = item.source;
+      if (item.placeholder.parentNode) {
+        item.placeholder.parentNode.replaceChild(diagram, item.placeholder);
+      }
+      nodes.push(diagram);
+    });
+
+    try {
+      await mermaid.run({ nodes: nodes });
+    } catch (error) {
+      console.warn("[MarkdownViewer] Mermaid 渲染失败：", error);
+      var renderWarning = document.createElement("p");
+      renderWarning.className = "md-viewer-mermaid-warning";
+      renderWarning.textContent = "Mermaid 图表渲染失败，请检查图表语法。";
+      container.appendChild(renderWarning);
+    }
   }
 
   function resolveTarget(target) {
@@ -526,7 +557,7 @@
   }
 
   function showLoading(container) {
-    container.innerHTML = '<div class="md-viewer-status">正在加载 Markdown…</div>';
+    container.innerHTML = '<div class="md-viewer-status">[Markdown] 少女祈祷中...</div>';
   }
 
   function showError(container, error) {
@@ -574,6 +605,7 @@
     container.innerHTML = html;
 
     resolveResourceUrls(container, options.baseUrl);
+    var pendingMermaid = prepareMermaidDiagrams(container);
 
     if (protectedDocument.tokens.length > 0) {
       try {
@@ -590,7 +622,7 @@
       }
     }
 
-    await renderMermaidDiagrams(container);
+    await renderMermaidDiagrams(container, pendingMermaid);
     container.classList.add("md-viewer-ready");
   }
 
