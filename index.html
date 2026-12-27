@@ -33,6 +33,28 @@
         [data-markdown]:not(.md-viewer) {
             display: none;
         }
+
+        table {
+            border: 1px solid black;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            border: 1px solid black;
+            padding-left: 5px;
+            padding-right: 5px;
+        }
+
+        #sites_list {
+            overflow: auto;
+            max-height: 200px;
+            padding-bottom: 2px;
+        }
+
+        #sites_list p {
+            margin: 0;
+        }
     </style>
 </head>
 
@@ -62,24 +84,25 @@
         </p>
         <p>
             由于最初运用于驴协
-            (Project LX) 的官方网站，故取“LX-”作为前缀。随着phield990的思变以及后来SWIT的结成，名称才确定为“LX-Nado”，即“LX之类的”之意，表示不局限于驴协相关的内容。
+            (Project LX) 的官方网站，故取“LX-”作为前缀。随着phield990的思变以及后来SWIT的结成，名称才确定为“LX-Nado”，即“LX之类的”之意，代表不局限于驴协相关的内容。
         </p>
         <p>
             <b>
-                作为机构的演化历程
+                作为机构的沿革
             </b>
         </p>
-        
- <p data-markdown>```mermaid
+
+        <p data-markdown>```mermaid
 flowchart TD
 A["反余先劲技术研究中心 (2023~?)"] --> B["驴协技术组 (2024~2026)"]
 C["驴协 (2021~)"] -->|部分派系| B
-B --> D["LX-Nado (2026~)"] 
-D -->|部分并入| E["SWIT (2026~)"]
+B --> D["LX-Nado (2026~)"]
+D <--> E["SWIT (2026~)"]
 D -.-|合作| C
 A -.->|反对| F["“余国” (2023~2025)"]
 F -.->|支持| C
-```    
+```
+※关于“驴协”“SWIT”“余国”等名词的含义，不妨参见“LX百科事典”。
         </p>
         <p>
             <b>
@@ -89,14 +112,40 @@ F -.->|支持| C
         <p>
             <input placeholder="输入关键字" /><input type="button" value="检索" />
         </p>
-        <div id="">
-
+        <div id="sites_list">
+            少女祈祷中...
         </div>
     </main>
     <script src="static/js/markdown-viewer.js"></script>
-    <script src="static/js/main.js"></script>
-    <script>
-
+    <script src="static/js/jquery-4.1.0.min.js"></script>
+    <script type="">
+        let md = '';
+        $.getJSON("static/json/info.json", async function (res) {         
+            
+            for (let i = 0; i < res.length; i++){
+                md += '**#' + res[i]['id'] + ':** 上次更新于' + res[i]['update_time'] + '\n';
+                md += '| 分组 | 子站点 | 路由 | 是否服务 |  |\n| --- | --- | --- | --- | --- |\n';
+                let sub_sites = res[i]['sub_sites'];
+                for (const item of sub_sites){
+                    try {
+                        await $.ajax({
+                            url: res[i]['public_domain']+item.route,
+                            type: 'GET',
+                            timeout: 2000,
+                            xhrFields: { withCredentials: false },
+                            success: () => {
+                                md += '| ' + res[i]['id'] + ' | ' + item['name'] + ' | ' + item['route'] + ' | 是 |' ;
+                            }
+                        });
+                    } catch {
+                        md += '| ' + res[i]['id'] + ' | ' + item['name'] + ' | ' + item['route'] + ' | 否 |' ;
+                    }
+                    md += ' <a target="_blank" href="'+res[i]['public_domain']+item.route+'">访问</a> |\n';
+                }
+                if(i < res.length - 1)md += '\n<br/>\n\n';
+                MarkdownViewer.renderText(md, document.querySelector("#sites_list"));
+            }
+        });
     </script>
 </body>
 

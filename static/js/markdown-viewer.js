@@ -599,7 +599,7 @@
 
     html = purify.sanitize(html, {
       ADD_TAGS: ["mark"],
-      ADD_ATTR: ["style"]
+      ADD_ATTR: ["style", "target"]
     });
     html = restoreMath(html, protectedDocument.tokens, prefix);
     container.innerHTML = html;
