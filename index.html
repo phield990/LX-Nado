@@ -132,7 +132,7 @@ F -.->|支持| C
                 MarkdownViewer.renderText(md, document.querySelector("#sites_list"));
                 md += '| 分组 | 子站点 | 路由 | 状态 | |\n| --- | --- | --- | --- | --- |\n';
                 let sub_sites = res[i]['sub_sites'];
-                for (const key of sub_sites){
+                for (const key in sub_sites){
                     let item = sub_sites[key];
                     try {
                         await $.ajax({
@@ -147,7 +147,7 @@ F -.->|支持| C
                     } catch {
                         md += '| ' + res[i]['id'] + ' | ' + item['name'] + ' | ' + item['route'] + ' | × |' ;
                     }
-                    md += ' <a target="_blank" href="/f/to.html?g'+i+'&r'+item.route+'">访问</a> |\n';
+                    md += ' <a target="_blank" href="/f/to?g'+i+'&r'+item.route+'">访问</a> |\n';
                     MarkdownViewer.renderText(md, document.querySelector("#sites_list"));
                 }
                 if(i < res.length - 1)md += '\n<br/>\n\n';
