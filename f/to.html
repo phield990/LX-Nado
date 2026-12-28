@@ -6,11 +6,32 @@
            maximum-scale=1.0,
            user-scalable=no,
            viewport-fit=cover" />
+    <style>
+        html,
+        body {
+            margin: 0;
+            background: #fff;
+            color: #222;
+        }
+
+        .box {
+            box-sizing: border-box;
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 32px 24px 64px;
+            text-align: left;
+            line-height: 1.8;
+            color: inherit;
+            font-family: system-ui, -apple-system, "Segoe UI", "PingFang SC",
+                "Microsoft YaHei", sans-serif;
+            word-wrap: break-word;
+        }
+    </style>
 </head>
-<div style="text-align: center;">
+<div style="text-align: center;" class="box">
     <h1 id="p">正在测试连通性...</h1>
 </div>
-<script src="../src/js/markdown-viewer.js"></script>
+<!-- <script src="../src/js/markdown-viewer.js"></script> -->
 <script src="../src/js/jquery-4.1.0.min.js"></script>
 <script>
     const params = new URLSearchParams(location.search);
@@ -32,8 +53,7 @@
                 }
             }); s
         } catch {
-            md = '抱歉，暂时无法连接到LX-Nados:'+g+r+'的服务。';
-            MarkdownViewer.renderText(md, document.querySelector("#p"));
+            p.innerHTML = '抱歉，暂时无法连接到LX-Nados:'+g+r+'的服务。';
         }
     });
 </script>
