@@ -1,11 +1,18 @@
+<head>
+    <title>LX-Nado: 连接</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,
+           initial-scale=1.0,
+           maximum-scale=1.0,
+           user-scalable=no,
+           viewport-fit=cover" />
+</head>
 <div style="text-align: center;">
-    <p id="p"></p>
+    <h1 id="p">正在测试连通性...</h1>
 </div>
 <script src="../src/js/markdown-viewer.js"></script>
 <script src="../src/js/jquery-4.1.0.min.js"></script>
 <script>
-    let md = '# 正在测试连通性...';
-    MarkdownViewer.renderText(md, document.querySelector("#p"));
     const params = new URLSearchParams(location.search);
     const g = params.get('g');
     const r = params.get('r');
@@ -19,14 +26,13 @@
                 timeout: 2000,
                 xhrFields: {withCredentials: false},
                 success: () => {
-                     md = '# 成功连接服务！';
-                    MarkdownViewer.renderText(md, document.querySelector("#p"));
+                    p.innerHTML = '成功连接服务！';
                     window.open(URL,'_blank');
                     self.close();
                 }
             }); s
         } catch {
-            md = '# 无法连接服务！';
+            md = '抱歉，暂时无法连接到LX-Nados:'+g+r+'的服务。';
             MarkdownViewer.renderText(md, document.querySelector("#p"));
         }
     });
