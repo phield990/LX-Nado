@@ -128,7 +128,7 @@ F -.->|支持| C
         let md = '';
         $.getJSON("static/json/info.json", async function (res) {         
             
-            for (let i = 0; i < res.length; i++){
+            for (let i in res){
                 md += '**#' + res[i]['id'] + ':** 上次更新于' + res[i]['update_time'] + '\n';
                 MarkdownViewer.renderText(md, document.querySelector("#sites_list"));
                 md += '| 分组 | 子站点 | 路由 | 状态 | |\n| --- | --- | --- | --- | --- |\n';
