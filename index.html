@@ -132,7 +132,8 @@ F -.->|支持| C
                 MarkdownViewer.renderText(md, document.querySelector("#sites_list"));
                 md += '| 分组 | 子站点 | 路由 | 状态 | |\n| --- | --- | --- | --- | --- |\n';
                 let sub_sites = res[i]['sub_sites'];
-                for (const item of sub_sites){
+                for (const key of sub_sites){
+                    let item = sub_sites[key];
                     try {
                         await $.ajax({
                             url: res[i]['public_domain']+item.route,
