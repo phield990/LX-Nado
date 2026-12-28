@@ -122,12 +122,11 @@ F -.->|支持| C
             (Rolling Wood)
         </p>
     </main>
-    <script src="static/js/markdown-viewer.js"></script>
-    <script src="static/js/jquery-4.1.0.min.js"></script>
+    <script src="src/js/markdown-viewer.js"></script>
+    <script src="src/js/jquery-4.1.0.min.js"></script>
     <script type="">
         let md = '';
-        $.getJSON("static/json/info.json", async function (res) {         
-            
+        $.getJSON("src/json/info.json", async function (res) {         
             for (let i in res){
                 md += '**#' + res[i]['id'] + ':** 上次更新于' + res[i]['update_time'] + '\n';
                 MarkdownViewer.renderText(md, document.querySelector("#sites_list"));
@@ -143,11 +142,11 @@ F -.->|支持| C
                             success: () => {
                                 md += '| ' + res[i]['id'] + ' | ' + item['name'] + ' | ' + item['route'] + ' | √ |' ;
                             }
-                        });
+                        });s
                     } catch {
                         md += '| ' + res[i]['id'] + ' | ' + item['name'] + ' | ' + item['route'] + ' | × |' ;
                     }
-                    md += ' <a target="_blank" href="'+res[i]['public_domain']+item.route+'">访问</a> |\n';
+                    md += ' <a target="_blank" href="/f/to.html?g'+i+'&r'+item.route+'">访问</a> |\n';
                     MarkdownViewer.renderText(md, document.querySelector("#sites_list"));
                 }
                 if(i < res.length - 1)md += '\n<br/>\n\n';

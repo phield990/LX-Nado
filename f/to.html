@@ -1,0 +1,33 @@
+<div style="text-align: center;">
+    <p id="p"></p>
+</div>
+<script src="src/js/markdown-viewer.js"></script>
+<script src="../src/js/jquery-4.1.0.min.js"></script>
+<script>
+    let md = '# 正在测试连通性...';
+    MarkdownViewer.renderText(md, document.querySelector("#p"));
+    const params = new URLSearchParams(location.search);
+    const g = params.get('g');
+    const r = params.get('r');
+    $.getJSON("../src/json/info.json", async function (res) {
+        const pd = res[g]['public_domain'];
+        const URL = pd + r;
+        try {
+            await $.ajax({
+                url: URL,
+                type: 'GET',
+                timeout: 2000,
+                xhrFields: {withCredentials: false},
+                success: () => {
+                     md = '# 成功连接服务！';
+                    MarkdownViewer.renderText(md, document.querySelector("#p"));
+                    window.open(URL,'_blank');
+                    self.close();
+                }
+            }); s
+        } catch {
+            md = '# 无法连接服务！';
+            MarkdownViewer.renderText(md, document.querySelector("#p"));
+        }
+    });
+</script>
