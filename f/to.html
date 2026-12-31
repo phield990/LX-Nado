@@ -37,6 +37,7 @@
     const params = new URLSearchParams(location.search);
     const g = params.get('g');
     const r = params.get('r');
+    p.innerHTML = '正在尝试连接到LX-Nado:'+g+r+'的服务...';
     $.getJSON("../src/json/info.json", async function (res) {
         const pd = res[g]['public_domain'];
         const URL = pd + r;
@@ -47,9 +48,11 @@
                 timeout: 2000,
                 xhrFields: {withCredentials: false},
                 success: () => {
-                    p.innerHTML = '成功连接服务！';
-                    window.open(URL,'_blank');
-                    self.close();
+                    p.innerHTML = '成功连接服务！→单击跳转';
+                    p.onclick = function(){
+                        window.open(URL,'_blank');
+                        self.close();
+                    } 
                 }
             }); s
         } catch {
