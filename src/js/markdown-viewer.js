@@ -462,7 +462,7 @@
       placeholder.className = "mermaid-placeholder";
       placeholder.setAttribute("role", "status");
       placeholder.setAttribute("aria-live", "polite");
-      placeholder.textContent = "[Mermaid] 少女祈祷中...";
+      placeholder.textContent = "少女祈祷中... [Mermaid]";
 
       pre.parentNode.replaceChild(placeholder, pre);
       pending.push({
@@ -557,7 +557,7 @@
   }
 
   function showLoading(container) {
-    container.innerHTML = '<div class="md-viewer-status">[Markdown] 少女祈祷中...</div>';
+    container.innerHTML = '<div class="md-viewer-status">少女祈祷中... [Markdown]</div>';
   }
 
   function showError(container, error) {
