@@ -122,7 +122,7 @@ end
             少女祈祷中...
         </div>
         <p>
-            动态网页停止服务期间，不妨浏览此前留下的静态存档：
+            站点停止服务期间，不妨浏览此前留下的静态存档：
         </p>
         <p>
             (Rolling Wood)
@@ -140,19 +140,6 @@ end
                 let sub_sites = res[i]['sub_sites'];
                 for (const key in sub_sites){
                     let item = sub_sites[key];
-                    // try {
-                    //     await $.ajax({
-                    //         url: res[i]['public_domain']+item.route,
-                    //         type: 'GET',
-                    //         timeout: 2000,
-                    //         xhrFields: { withCredentials: false },
-                    //         success: () => {
-                    //             md += '| ' + res[i]['id'] + ' | ' + item['name'] + ' | ' + item['route'] + ' | √ |' ;
-                    //         }
-                    //     });s
-                    // } catch {
-                    //     md += '| ' + res[i]['id'] + ' | ' + item['name'] + ' | ' + item['route'] + ' | × |' ;
-                    // }
                     md += '| ' + res[i]['id'] + ' | ' + item['name'] + ' | ' + item['route'] + ' | ' ;
                     md += ' <a href="/f/to.html?g='+i+'&r='+item.route+'">访问</a> |\n';
                     MarkdownViewer.renderText(md, document.querySelector("#sites_list"));
